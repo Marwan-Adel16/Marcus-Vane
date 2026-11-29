@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Marcus Vane — Founder, Investor, Operator" />
+    <title>Marcus Vane</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script type="importmap">
+      {
+        "imports": {
+          "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.19/dist/lenis.mjs"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --background: #08080a;
+        --foreground: #f3f1ea;
+        --surface: #111114;
+        --surface-2: #17171b;
+        --muted: #807f78;
+        --line: rgba(243, 241, 234, 0.1);
+        --line-strong: rgba(243, 241, 234, 0.22);
+        --accent: #ff3b1d;
+        --accent-2: #ff6a3d;
+        --gutter: 2.5rem;
+        --section: 9rem;
+        --font-display: "Anton", sans-serif;
+        --font-sans: "Onest", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        font-size: 16px;
+        background: var(--background);
+        scroll-behavior: auto;
+      }
+
+      @media (max-width: 1920px) {
+        html {
+          font-size: 0.833333vw;
+        }
+      }
+
+      @media (max-width: 1440px) {
+        html {
+          font-size: 1.111111vw;
+        }
+      }
+
+      @media (max-width: 1024px) {
+        html {
+          font-size: 1.5625vw;
+        }
+      }
+
+      @media (max-width: 640px) {
+        html {
+          font-size: 4.444444vw;
+        }
+
+        :root {
+          --gutter: 16px;
+        }
+      }
+
+      body {
+        background: var(--background);
+        color: var(--foreground);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+
+      html, body {
+        min-height: 100%;
+      }
+
+      body, button, a {
+        font-family: var(--font-sans);
+      }
+
+      img, video {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        appearance: none;
+        background: transparent;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        font: inherit;
+      }
+
+      ul, ol {
+        list-style: none;
+      }
+
+      ::selection {
+        background: var(--accent);
+        color: var(--background);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .site-nav {
+        position: fixed;
+        inset-inline: 0;
+        top: 0;
+        z-index: 50;
+        pointer-events: none;
+      }
+
+      .site-nav nav {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.5rem var(--gutter);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .brand-mark {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 9999px;
+        border: 1px solid var(--line-strong);
+        display: grid;
+        place-items: center;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .brand-name {
+        display: none;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        color: var(--muted);
+      }
+
+      @media (min-width: 640px) {
+        .brand-name {
+          display: block;
+        }
+      }
+
+      .desktop-nav {
+        display: none;
+        align-items: center;
+        gap: 2.5rem;
+      }
+
+      @media (min-width: 768px) {
+        .desktop-nav {
+          display: flex;
+        }
+      }
+
+      .desktop-nav a {
+        position: relative;
+        display: inline-block;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--muted);
+        transition: color 0.25s ease;
+      }
+
+      .desktop-nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -0.25rem;
+        width: 0;
+        height: 1px;
+        background: var(--accent);
+        transition: width 0.3s ease;
+      }
+
+      .desktop-nav a:hover,
+      .desktop-nav a:focus-visible {
+        color: var(--foreground);
+      }
+
+      .desktop-nav a:hover::after,
+      .desktop-nav a:focus-visible::after {
+        width: 100%;
+      }
+
+      .menu-toggle {
+        width: 2.5rem;
+        height: 2.5rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 60;
+      }
+
+      @media (min-width: 768px) {
+        .menu-toggle {
+          display: none;
+        }
+      }
+
+      .menu-bars {
+        width: 1.5rem;
+        height: 1.125rem;
+        position: relative;
+      }
+
+      .menu-bars span {
+        position: absolute;
+        left: 0;
+        width: 1.5rem;
+        height: 0.125rem;
+        background: var(--foreground);
+        border-radius: 9999px;
+        display: block;
+        transition: transform 0.32s ease, opacity 0.2s ease;
+      }
+
+      .menu-bars span:nth-child(1) {
+        top: 0;
+      }
+
+      .menu-bars span:nth-child(2) {
+        top: 0.5rem;
+      }
+
+      .menu-bars span:nth-child(3) {
+        top: 1rem;
+      }
+
+      .menu-toggle.is-open .menu-bars span:nth-child(1) {
+        transform: translateY(0.5rem) rotate(45deg);
+      }
+
+      .menu-toggle.is-open .menu-bars span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle.is-open .menu-bars span:nth-child(3) {
+        transform: translateY(-0.5rem) rotate(-45deg);
+      }
+
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        z-index: 45;
+        background: var(--background);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-inline: var(--gutter);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .mobile-menu.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .mobile-menu-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .mobile-menu a {
+        font-family: var(--font-display);
+        font-size: 3.25rem;
+        line-height: 1;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        display: block;
+        opacity: 0;
+        transform: translateY(48px);
+        transition: opacity 0.45s ease, transform 0.45s ease;
+        transition-delay: calc(var(--i) * 0.12s);
+      }
+
+      .mobile-menu.is-open a {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      main {
+        position: relative;
+        width: 100%;
+        overflow-x: hidden;
+      }
+
+      .section,
+      .hero {
+        position: relative;
+      }
+
+      .hero {
+        display: flex;
+        flex-direction: column;
+        min-height: 100svh;
+        overflow: hidden;
+      }
+
+      .hero-top {
+        position: relative;
+        z-index: 30;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        padding: 7rem var(--gutter) 0;
+      }
+
+      @media (min-width: 640px) {
+        .hero-top {
+          flex-direction: row;
+          align-items: flex-start;
+          justify-content: space-between;
+          padding-top: 8rem;
+        }
+      }
+
+      .hero-roles {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .hero-roles .line {
+        display: block;
+        font-family: var(--font-display);
+        color: var(--foreground);
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        font-size: 1.75rem;
+        opacity: 0;
+        transform: translateY(110%);
+        transition: opacity 0.76s cubic-bezier(0.16, 1, 0.3, 1), transform 0.76s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: calc(var(--i) * 0.08s + 2.7s);
+      }
+
+      @media (min-width: 640px) {
+        .hero-roles .line {
+          font-size: 3.25rem;
+        }
+      }
+
+      .hero-description {
+        max-width: 26rem;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+        color: var(--muted);
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1), transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: 2.9s;
+      }
+
+      @media (min-width: 640px) {
+        .hero-description {
+          text-align: right;
+        }
+      }
+
+      .hero-portrait-wrap {
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        width: 80vw;
+        height: 86vh;
+        pointer-events: none;
+        z-index: 20;
+      }
+
+      @media (min-width: 640px) {
+        .hero-portrait-wrap {
+          width: 48vw;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .hero-portrait-wrap {
+          width: 36vw;
+        }
+      }
+
+      .hero-gradient {
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        height: 26vh;
+        background: linear-gradient(to bottom, transparent, var(--background));
+        z-index: 20;
+        pointer-events: none;
+      }
+
+      .hero-name {
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        transform: translateY(6%);
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0;
+        color: var(--accent);
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        line-height: 0.78;
+        letter-spacing: -0.01em;
+        font-size: 13rem;
+        font-weight: 400;
+        pointer-events: none;
+      }
+
+      @media (min-width: 640px) {
+        .hero-name {
+          font-size: 28rem;
+        }
+      }
+
+      .hero-name .line {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      .hero-name .letter {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(100%);
+        transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: calc(var(--line-index) * 0.052s + var(--base-delay) * 1ms);
+      }
+
+      .scroll-cue {
+        position: absolute;
+        left: var(--gutter);
+        bottom: 2rem;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.8125rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--muted);
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1), transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: 3.4s;
+      }
+
+      .scroll-cue::before {
+        content: "";
+        display: block;
+        width: 2.5rem;
+        height: 1px;
+        background: var(--accent);
+      }
+
+      .marquee {
+        overflow: hidden;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 2rem 0;
+      }
+
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        flex-wrap: nowrap;
+        animation: marquee 22s linear infinite;
+      }
+
+      .marquee-item {
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-family: var(--font-display);
+        font-size: 3.25rem;
+        line-height: 1;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+      }
+
+      .marquee-item + .marquee-item {
+        margin-left: 0;
+      }
+
+      .marquee-item .dot {
+        width: 0.625rem;
+        height: 0.625rem;
+        border-radius: 9999px;
+        background: var(--accent);
+        margin-inline: 2rem;
+        display: inline-block;
+      }
+
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      .section {
+        padding: var(--section) var(--gutter);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.8125rem;
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        line-height: 1.2;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 9999px;
+        background: var(--accent);
+        display: block;
+      }
+
+      .story-grid,
+      .ventures-grid,
+      .impact-grid,
+      .voices-grid,
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--gutter);
+      }
+
+      @media (min-width: 1024px) {
+        .story-grid {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+          gap: var(--gutter);
+        }
+
+        .story-col-left {
+          grid-column: span 6;
+        }
+
+        .story-col-right {
+          grid-column: span 6;
+          padding-top: 0.5rem;
+        }
+      }
+
+      .story-title,
+      .ventures-header h2,
+      .impact-header h2,
+      .voices-header h2,
+      .contact-title {
+        margin-top: 1.5rem;
+        font-family: var(--font-display);
+        font-weight: 400;
+        text-transform: uppercase;
+        line-height: 0.95;
+        letter-spacing: -0.01em;
+        font-size: 3.25rem;
+      }
+
+      @media (min-width: 640px) {
+        .story-title,
+        .ventures-header h2,
+        .impact-header h2,
+        .voices-header h2,
+        .contact-title {
+          font-size: 5rem;
+        }
+      }
+
+      .story-copy {
+        margin-top: 2rem;
+        max-width: 46ch;
+        font-size: 1.375rem;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      .principles {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .principle {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 1.5rem;
+        border-top: 1px solid var(--line);
+        padding: 2rem 0;
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1), transform 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: calc(var(--i) * 0.09s);
+      }
+
+      .principle:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .principle-index {
+        font-size: 1.75rem;
+        font-weight: 600;
+        line-height: 1.15;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .principle h3 {
+        font-family: var(--font-sans);
+        font-size: 1.75rem;
+        line-height: 1.15;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .principle p {
+        margin-top: 0.75rem;
+        max-width: 44ch;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      .ventures-header {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .ventures-header {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      .ventures-meta {
+        font-size: 0.8125rem;
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        color: var(--muted);
+      }
+
+      .ventures-grid {
+        margin-top: 4rem;
+      }
+
+      @media (min-width: 768px) {
+        .ventures-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          column-gap: var(--gutter);
+          row-gap: 4rem;
+        }
+      }
+
+      .venture-card {
+        opacity: 0;
+        transform: translateY(60px);
+        transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1), transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: calc(var(--i) * 0.12s);
+      }
+
+      @media (min-width: 768px) {
+        .venture-card:nth-child(odd) {
+          margin-top: 0;
+        }
+
+        .venture-card:nth-child(even) {
+          margin-top: 6rem;
+        }
+      }
+
+      .liquid-figure {
+        position: relative;
+        overflow: hidden;
+        background: var(--surface);
+        border-radius: 0.125rem;
+        aspect-ratio: 16 / 11;
+        width: 100%;
+      }
+
+      .liquid-figure img,
+      .liquid-figure video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center bottom;
+        filter: url(#liquid-filter-base);
+      }
+
+      .liquid-figure .placeholder {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(130% 130% at 30% 15%, var(--surface-2), var(--background));
+        opacity: 0;
+        transition: opacity 0.38s ease;
+      }
+
+      .liquid-figure .vein {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, transparent 30%, color-mix(in srgb, var(--accent) 35%, transparent) 50%, transparent 70%);
+        opacity: 0;
+        mix-blend-mode: screen;
+        transform: translateX(-20%);
+        transition: opacity 0.38s ease, transform 0.38s ease;
+      }
+
+      .liquid-figure .color-overlay {
+        position: absolute;
+        inset: 0;
+        background: var(--surface-2);
+        mix-blend-mode: color;
+        opacity: 0.88;
+        transition: opacity 0.38s ease;
+      }
+
+      .liquid-figure .vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(120% 120% at 50% 120%, color-mix(in srgb, #08080a 70%, transparent), transparent 60%);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .liquid-figure:hover .color-overlay {
+          opacity: 0;
+        }
+
+        .liquid-figure:hover .vein {
+          opacity: 1;
+          transform: translateX(0);
+        }
+
+        .liquid-figure:hover .placeholder {
+          opacity: 1;
+        }
+      }
+
+      .liquid-figure.bare {
+        background: transparent;
+      }
+
+      .liquid-figure.bare .placeholder,
+      .liquid-figure.bare .vein,
+      .liquid-figure.bare .color-overlay,
+      .liquid-figure.bare .vignette {
+        display: none;
+      }
+
+      .venture-content {
+        margin-top: 1.5rem;
+        border-top: 1px solid var(--line);
+        padding-top: 1.25rem;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      .venture-copy {
+        flex: 1;
+      }
+
+      .venture-name {
+        font-family: var(--font-sans);
+        font-size: 1.75rem;
+        line-height: 1.15;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        transition: color 0.34s ease;
+      }
+
+      .venture-card:hover .venture-name {
+        color: var(--accent);
+      }
+
+      .venture-card .blurb {
+        margin-top: 0.5rem;
+        max-width: 42ch;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      .venture-meta {
+        flex-shrink: 0;
+        text-align: right;
+      }
+
+      .venture-year,
+      .venture-category,
+      .venture-outcome {
+        font-size: 0.8125rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        line-height: 1.2;
+      }
+
+      .venture-year,
+      .venture-category {
+        color: var(--muted);
+      }
+
+      .venture-outcome {
+        margin-top: 0.5rem;
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      .venture-category {
+        margin-top: 0.75rem;
+      }
+
+      .impact-header {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .impact-header {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      .impact-grid {
+        margin-top: 4rem;
+        border-top: 1px solid var(--line);
+      }
+
+      @media (min-width: 640px) {
+        .impact-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .impact-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      .stat-card {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        border-bottom: 1px solid var(--line);
+        padding: 2.5rem 0;
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1), transform 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: calc(var(--i) * 0.11s);
+      }
+
+      @media (min-width: 640px) {
+        .stat-card:nth-child(2n) {
+          border-left: 1px solid var(--line);
+          padding-left: 2rem;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .stat-card:nth-child(2n),
+        .stat-card:nth-child(3n),
+        .stat-card:nth-child(4n) {
+          border-left: 1px solid var(--line);
+          padding-left: 2rem;
+        }
+      }
+
+      .stat-figure {
+        font-family: var(--font-display);
+        font-size: 7.5rem;
+        line-height: 1;
+        letter-spacing: -0.01em;
+        transition: color 0.34s ease;
+      }
+
+      .stat-card:hover .stat-figure {
+        color: var(--accent);
+      }
+
+      .stat-label {
+        max-width: 20ch;
+        font-size: 1.0625rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      .voices-header {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .voices-grid {
+        margin-top: 4rem;
+      }
+
+      @media (min-width: 1024px) {
+        .voices-grid {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+          gap: var(--gutter);
+        }
+
+        .voice-selector {
+          grid-column: span 5;
+        }
+
+        .voice-panel {
+          grid-column: span 7;
+        }
+      }
+
+      .voice-selector {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .voice-item {
+        width: 100%;
+        display: flex;
+        align-items: baseline;
+        gap: 1.25rem;
+        border-top: 1px solid var(--line);
+        padding: 1.75rem 0;
+        text-align: left;
+        position: relative;
+        opacity: 0.9;
+        transition: opacity 0.25s ease;
+      }
+
+      .voice-item:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .voice-item.is-active {
+        opacity: 1;
+      }
+
+      .voice-index {
+        font-size: 0.8125rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        min-width: 2.5rem;
+      }
+
+      .voice-item.is-active .voice-index {
+        color: var(--accent);
+      }
+
+      .voice-name-block {
+        flex: 1;
+      }
+
+      .voice-name {
+        font-family: var(--font-sans);
+        font-size: 1.75rem;
+        line-height: 1.15;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--muted);
+      }
+
+      .voice-item.is-active .voice-name {
+        color: var(--foreground);
+      }
+
+      .voice-role {
+        margin-top: 0.25rem;
+        font-size: 0.8125rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--muted);
+      }
+
+      .voice-rule {
+        width: 0;
+        height: 1px;
+        background: var(--accent);
+        align-self: center;
+        transition: width 0.34s ease;
+      }
+
+      .voice-item.is-active .voice-rule {
+        width: 2.5rem;
+      }
+
+      .voice-panel {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        align-items: flex-start;
+      }
+
+      @media (min-width: 640px) {
+        .voice-panel {
+          grid-template-columns: 1fr auto;
+        }
+      }
+
+      .quote-block {
+        order: 2;
+      }
+
+      @media (min-width: 640px) {
+        .quote-block {
+          order: 1;
+        }
+      }
+
+      .quote-text {
+        max-width: 30ch;
+        font-family: var(--font-sans);
+        font-size: 1.75rem;
+        line-height: 1.3;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: var(--foreground);
+      }
+
+      .quote-text .word {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.52s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.52s cubic-bezier(0.165, 0.84, 0.44, 1);
+        transition-delay: calc(var(--w) * 0.022s);
+      }
+
+      .quote-footer {
+        margin-top: 2rem;
+        font-size: 0.8125rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--muted);
+      }
+
+      .voice-portrait {
+        order: 1;
+        width: 100%;
+        max-width: 16rem;
+      }
+
+      @media (min-width: 640px) {
+        .voice-portrait {
+          order: 2;
+          width: 16rem;
+        }
+      }
+
+      .voice-portrait .liquid-figure {
+        aspect-ratio: 4 / 5;
+      }
+
+      .contact-section {
+        padding-top: var(--section);
+        padding-inline: var(--gutter);
+      }
+
+      .contact-title {
+        max-width: 18ch;
+      }
+
+      .contact-strap {
+        margin-top: 2rem;
+        max-width: 44ch;
+        font-size: 1.375rem;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      .email-link {
+        margin-top: 3rem;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.75rem;
+        font-family: var(--font-sans);
+        font-size: 1.75rem;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        font-weight: 600;
+        word-break: break-all;
+        transition: color 0.34s ease, transform 0.34s ease;
+      }
+
+      @media (min-width: 640px) {
+        .email-link {
+          gap: 1rem;
+          font-size: 5rem;
+        }
+      }
+
+      .email-link:hover,
+      .email-link:focus-visible {
+        color: var(--accent);
+        transform: translateX(14px);
+      }
+
+      .email-arrow {
+        color: var(--accent);
+        display: inline-block;
+      }
+
+      .footer-bar {
+        margin-top: var(--section);
+        border-top: 1px solid var(--line);
+        padding: 3rem 0;
+      }
+
+      .footer-grid {
+        padding-inline: var(--gutter);
+      }
+
+      @media (min-width: 1024px) {
+        .footer-grid {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+          gap: 2.5rem;
+        }
+
+        .footer-signature {
+          grid-column: span 6;
+        }
+
+        .footer-social {
+          grid-column: span 3;
+        }
+
+        .footer-copy {
+          grid-column: span 3;
+          text-align: right;
+        }
+      }
+
+      .footer-signature p {
+        font-family: var(--font-display);
+        font-size: 3.25rem;
+        line-height: 1;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+      }
+
+      .footer-signature .tag {
+        margin-top: 1rem;
+        font-size: 0.8125rem;
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        color: var(--muted);
+      }
+
+      .footer-social-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.875rem;
+      }
+
+      .social-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1.0625rem;
+        color: var(--muted);
+        transition: color 0.25s ease;
+      }
+
+      .social-link::before {
+        content: "";
+        display: inline-block;
+        width: 0;
+        height: 1px;
+        background: var(--accent);
+        transition: width 0.35s ease;
+      }
+
+      .social-link:hover,
+      .social-link:focus-visible {
+        color: var(--foreground);
+      }
+
+      .social-link:hover::before,
+      .social-link:focus-visible::before {
+        width: 1.5rem;
+      }
+
+      .footer-copy {
+        font-size: 0.8125rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--muted);
+      }
+
+      .reveal-line,
+      .reveal-block,
+      .reveal-item {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1), transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal-line {
+        display: block;
+        transform: translateY(110%);
+        opacity: 0;
+      }
+
+      .in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .divider {
+        border-top: 1px solid var(--line);
+      }
+
+      .preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        pointer-events: none;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: var(--gutter);
+        background: var(--background);
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .preloader::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--background);
+        z-index: -10;
+      }
+
+      .preloader.is-wiping {
+        transform: translateY(-100%);
+      }
+
+      .preloader-label,
+      .preloader-counter {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+
+      .preloader.is-fading .preloader-label,
+      .preloader.is-fading .preloader-counter {
+        opacity: 0;
+      }
+
+      .preloader-label {
+        font-family: var(--font-display);
+        font-size: 1.75rem;
+        line-height: 1;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        color: var(--foreground);
+      }
+
+      .preloader-counter {
+        font-family: var(--font-display);
+        font-size: 7.5rem;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        color: var(--foreground);
+      }
+
+      .preloader-counter .percent {
+        color: var(--accent);
+      }
+
+      @media (max-width: 640px) {
+        .preloader {
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: flex-end;
+          gap: 0.75rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+          scroll-behavior: auto !important;
+        }
+
+        .marquee-track {
+          animation: none;
+        }
+
+        .preloader {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;left:-9999px;overflow:hidden">
+      <filter id="liquid-filter-base">
+        <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1"></feDisplacementMap>
+      </filter>
+    </svg>
+
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-label">Marcus Vane</div>
+      <div class="preloader-counter"><span id="preloaderValue">0</span><span class="percent">%</span></div>
+    </div>
+
+    <header class="site-nav">
+      <nav aria-label="Main navigation">
+        <a href="#top" class="brand" aria-label="Marcus Vane home">
+          <span class="brand-mark">MV</span>
+          <span class="brand-name">Marcus Vane</span>
+        </a>
+
+        <ul class="desktop-nav" aria-label="Primary navigation">
+          <li><a href="#story">Story</a></li>
+          <li><a href="#ventures">Ventures</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#voices">Voices</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </nav>
+    </header>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+      <ul class="mobile-menu-list">
+        <li><a href="#story" style="--i:0">Story</a></li>
+        <li><a href="#ventures" style="--i:1">Ventures</a></li>
+        <li><a href="#impact" style="--i:2">Impact</a></li>
+        <li><a href="#voices" style="--i:3">Voices</a></li>
+        <li><a href="#contact" style="--i:4">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="top" class="hero" aria-labelledby="hero-title">
+        <div class="hero-top">
+          <h2 class="hero-roles" aria-label="Founder Investor Operator Contrarian">
+            <span class="line" style="--i:0">Founder</span>
+            <span class="line" style="--i:1">Investor</span>
+            <span class="line" style="--i:2">Operator</span>
+            <span class="line" style="--i:3">Contrarian</span>
+          </h2>
+
+          <p class="hero-description">
+            I start companies that shouldn't be possible — then make them inevitable. Four exits, one playbook: conviction before consensus.
+          </p>
+        </div>
+
+        <figure role="img" aria-label="Marcus Vane portrait" class="hero-portrait-wrap liquid-figure bare">
+          <video autoplay muted loop playsinline preload="auto" poster="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/hero/portrait.webp">
+            <source src="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/hero/hero.mp4" type="video/mp4" />
+          </video>
+          <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute; left:-9999px; overflow:hidden">
+            <filter id="liquid-hero-filter">
+              <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise"></feTurbulence>
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="1"></feDisplacementMap>
+            </filter>
+          </svg>
+        </figure>
+
+        <div class="hero-gradient" aria-hidden="true"></div>
+
+        <h1 id="hero-title" class="hero-name" aria-label="Marcus Vane">
+          <span class="line"><span class="letter" style="--base-delay:2500; --line-index:0">M</span><span class="letter" style="--base-delay:2500; --line-index:1">a</span><span class="letter" style="--base-delay:2500; --line-index:2">r</span><span class="letter" style="--base-delay:2500; --line-index:3">c</span><span class="letter" style="--base-delay:2500; --line-index:4">u</span><span class="letter" style="--base-delay:2500; --line-index:5">s</span></span>
+          <span class="line"><span class="letter" style="--base-delay:2740; --line-index:0">V</span><span class="letter" style="--base-delay:2740; --line-index:1">a</span><span class="letter" style="--base-delay:2740; --line-index:2">n</span><span class="letter" style="--base-delay:2740; --line-index:3">e</span></span>
+        </h1>
+
+        <div class="scroll-cue" aria-hidden="true">Scroll to enter</div>
+      </section>
+
+      <section class="marquee" aria-label="Operating principles">
+        <div class="marquee-track">
+          <span class="marquee-item">Build Bold <span class="dot"></span></span>
+          <span class="marquee-item">Scale Relentlessly <span class="dot"></span></span>
+          <span class="marquee-item">Think In Decades <span class="dot"></span></span>
+          <span class="marquee-item">Bet On People <span class="dot"></span></span>
+          <span class="marquee-item">Ship The Future <span class="dot"></span></span>
+          <span class="marquee-item">Build Bold <span class="dot"></span></span>
+          <span class="marquee-item">Scale Relentlessly <span class="dot"></span></span>
+          <span class="marquee-item">Think In Decades <span class="dot"></span></span>
+          <span class="marquee-item">Bet On People <span class="dot"></span></span>
+          <span class="marquee-item">Ship The Future <span class="dot"></span></span>
+        </div>
+      </section>
+
+      <section id="story" class="section story">
+        <div class="story-grid">
+          <div class="story-col-left">
+            <span class="eyebrow reveal-line">The Story</span>
+            <h2 class="story-title reveal-line">Conviction is a<br />competitive advantage.</h2>
+            <p class="story-copy reveal-block">
+              For twenty years I've backed the version of the future most people couldn't see yet. From a dorm-room prototype to companies serving a hundred million people, the through-line never changed: find the hard problem everyone avoids, assemble the team nobody else could, and out-stubborn the doubt.
+            </p>
+          </div>
+
+          <div class="story-col-right">
+            <ul class="principles">
+              <li class="principle reveal-item" style="--i:0">
+                <span class="principle-index">01</span>
+                <div>
+                  <h3>Move before it's obvious</h3>
+                  <p>The best opportunities look like mistakes right up until they look inevitable. I commit while the room is still hesitating.</p>
+                </div>
+              </li>
+              <li class="principle reveal-item" style="--i:1">
+                <span class="principle-index">02</span>
+                <div>
+                  <h3>Hire founders, not employees</h3>
+                  <p>I build teams of people who would start their own thing — then give them a reason not to. Ownership compounds faster than talent alone.</p>
+                </div>
+              </li>
+              <li class="principle reveal-item" style="--i:2">
+                <span class="principle-index">03</span>
+                <div>
+                  <h3>Distribution is the product</h3>
+                  <p>Genius unshipped is a hobby. Every venture is engineered around how it reaches the people it was built for.</p>
+                </div>
+              </li>
+              <li class="principle reveal-item" style="--i:3">
+                <span class="principle-index">04</span>
+                <div>
+                  <h3>Play the long game loudly</h3>
+                  <p>Patience and ambition are not opposites. I think in decades and act with urgency every single day.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="ventures" class="section ventures">
+        <div class="ventures-header">
+          <div>
+            <span class="eyebrow reveal-line">Selected Ventures</span>
+            <h2 class="reveal-line">The work that<br />moved markets.</h2>
+          </div>
+          <div class="ventures-meta reveal-block">04 / Companies</div>
+        </div>
+
+        <ul class="ventures-grid">
+          <li class="venture-card reveal-item" style="--i:0">
+            <figure class="liquid-figure" role="img" aria-label="Helix Robotics">
+              <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/ventures/venture-01.webp" alt="Helix Robotics" />
+              <span class="placeholder" aria-hidden="true"></span>
+              <span class="vein" aria-hidden="true"></span>
+              <span class="color-overlay" aria-hidden="true"></span>
+              <span class="vignette" aria-hidden="true"></span>
+            </figure>
+            <div class="venture-content">
+              <div class="venture-copy">
+                <h3 class="venture-name">Helix Robotics</h3>
+                <p class="blurb">Reinvented warehouse logistics with autonomous fleets now running in 40 countries.</p>
+              </div>
+              <div class="venture-meta">
+                <div class="venture-year">2019</div>
+                <div class="venture-outcome">Acquired — $1.1B</div>
+              </div>
+            </div>
+            <div class="venture-category">Industrial Automation</div>
+          </li>
+
+          <li class="venture-card reveal-item" style="--i:1">
+            <figure class="liquid-figure" role="img" aria-label="Northwind Energy">
+              <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/ventures/venture-02.webp" alt="Northwind Energy" />
+              <span class="placeholder" aria-hidden="true"></span>
+              <span class="vein" aria-hidden="true"></span>
+              <span class="color-overlay" aria-hidden="true"></span>
+              <span class="vignette" aria-hidden="true"></span>
+            </figure>
+            <div class="venture-content">
+              <div class="venture-copy">
+                <h3 class="venture-name">Northwind Energy</h3>
+                <p class="blurb">Brought utility-scale storage to the grid years before the market believed it was viable.</p>
+              </div>
+              <div class="venture-meta">
+                <div class="venture-year">2015</div>
+                <div class="venture-outcome">IPO — NYSE: NWND</div>
+              </div>
+            </div>
+            <div class="venture-category">Climate Infrastructure</div>
+          </li>
+
+          <li class="venture-card reveal-item" style="--i:2">
+            <figure class="liquid-figure" role="img" aria-label="Cadence Health">
+              <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/ventures/venture-03.webp" alt="Cadence Health" />
+              <span class="placeholder" aria-hidden="true"></span>
+              <span class="vein" aria-hidden="true"></span>
+              <span class="color-overlay" aria-hidden="true"></span>
+              <span class="vignette" aria-hidden="true"></span>
+            </figure>
+            <div class="venture-content">
+              <div class="venture-copy">
+                <h3 class="venture-name">Cadence Health</h3>
+                <p class="blurb">Put a clinician in every pocket and rewired how chronic care gets delivered.</p>
+              </div>
+              <div class="venture-meta">
+                <div class="venture-year">2011</div>
+                <div class="venture-outcome">Acquired — $640M</div>
+              </div>
+            </div>
+            <div class="venture-category">Digital Medicine</div>
+          </li>
+
+          <li class="venture-card reveal-item" style="--i:3">
+            <figure class="liquid-figure" role="img" aria-label="Vane Capital">
+              <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/ventures/venture-04.webp" alt="Vane Capital" />
+              <span class="placeholder" aria-hidden="true"></span>
+              <span class="vein" aria-hidden="true"></span>
+              <span class="color-overlay" aria-hidden="true"></span>
+              <span class="vignette" aria-hidden="true"></span>
+            </figure>
+            <div class="venture-content">
+              <div class="venture-copy">
+                <h3 class="venture-name">Vane Capital</h3>
+                <p class="blurb">Backing the next generation of contrarian founders building hard, durable companies.</p>
+              </div>
+              <div class="venture-meta">
+                <div class="venture-year">2008</div>
+                <div class="venture-outcome">Active — $900M AUM</div>
+              </div>
+            </div>
+            <div class="venture-category">Venture Investing</div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="impact" class="section impact">
+        <div class="impact-header">
+          <div>
+            <span class="eyebrow reveal-line">By The Numbers</span>
+            <h2 class="reveal-line">Two decades,<br />measured.</h2>
+          </div>
+        </div>
+
+        <div class="impact-grid">
+          <div class="stat-card reveal-item" style="--i:0">
+            <div class="stat-figure">4</div>
+            <div class="stat-label">Companies founded &amp; exited</div>
+          </div>
+          <div class="stat-card reveal-item" style="--i:1">
+            <div class="stat-figure">$3.2B</div>
+            <div class="stat-label">Enterprise value created</div>
+          </div>
+          <div class="stat-card reveal-item" style="--i:2">
+            <div class="stat-figure">120M+</div>
+            <div class="stat-label">People served by his products</div>
+          </div>
+          <div class="stat-card reveal-item" style="--i:3">
+            <div class="stat-figure">2,400</div>
+            <div class="stat-label">Jobs created across ventures</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="voices" class="section voices">
+        <div class="voices-header">
+          <span class="eyebrow reveal-line">Voices</span>
+          <h2 class="reveal-line">What they say.</h2>
+        </div>
+
+        <div class="voices-grid">
+          <div class="voice-selector">
+            <button class="voice-item is-active" type="button" data-index="0" data-name="Elena Cardoso" data-role="Managing Partner, Meridian Ventures" data-image="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/voices/voice-01.webp" data-quote="Marcus saw the market three years before the rest of us. Betting alongside him changed the trajectory of my entire career.">
+              <span class="voice-index">01</span>
+              <span class="voice-name-block">
+                <span class="voice-name">Elena Cardoso</span>
+                <span class="voice-role">Managing Partner, Meridian Ventures</span>
+              </span>
+              <span class="voice-rule" aria-hidden="true"></span>
+            </button>
+
+            <button class="voice-item" type="button" data-index="1" data-name="David Okonkwo" data-role="Founder &amp; CEO, Cadence Health" data-image="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/voices/voice-02.webp" data-quote="He doesn't just write checks — he gets in the trenches at 6am and refuses to leave until the impossible part is solved.">
+              <span class="voice-index">02</span>
+              <span class="voice-name-block">
+                <span class="voice-name">David Okonkwo</span>
+                <span class="voice-role">Founder &amp; CEO, Cadence Health</span>
+              </span>
+              <span class="voice-rule" aria-hidden="true"></span>
+            </button>
+
+            <button class="voice-item" type="button" data-index="2" data-name="Priya Nandakumar" data-role="CEO, Northwind Energy" data-image="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/voices/voice-03.webp" data-quote="The most demanding mentor I've ever had, and the only reason our company survived its first winter. Relentless, generous, right.">
+              <span class="voice-index">03</span>
+              <span class="voice-name-block">
+                <span class="voice-name">Priya Nandakumar</span>
+                <span class="voice-role">CEO, Northwind Energy</span>
+              </span>
+              <span class="voice-rule" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="voice-panel">
+            <div class="quote-block">
+              <blockquote class="quote-text" aria-live="polite"></blockquote>
+              <div class="quote-footer"></div>
+            </div>
+
+            <div class="voice-portrait">
+              <figure class="liquid-figure" role="img" aria-label="Elena Cardoso portrait">
+                <img id="voicePortrait" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/marcus-vane-6799bd1fb6/voices/voice-01.webp" alt="Elena Cardoso" />
+                <span class="placeholder" aria-hidden="true"></span>
+                <span class="vein" aria-hidden="true"></span>
+                <span class="color-overlay" aria-hidden="true"></span>
+                <span class="vignette" aria-hidden="true"></span>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer id="contact" class="contact-section">
+        <span class="eyebrow reveal-line">Let's Build</span>
+        <h2 class="contact-title reveal-line">Have something the world says can't be done?</h2>
+        <p class="contact-strap reveal-block">That's usually where I start. I read every message I'm sent.</p>
+        <a class="email-link reveal-block" href="mailto:hello@marcusvane.com">hello@marcusvane.com <span class="email-arrow" aria-hidden="true">↗</span></a>
+
+        <div class="footer-bar">
+          <div class="footer-grid">
+            <div class="footer-signature">
+              <p>Marcus Vane</p>
+              <div class="tag">Designed &amp; built with conviction.</div>
+            </div>
+
+            <div class="footer-social">
+              <nav aria-label="Social links">
+                <ul class="footer-social-list">
+                  <li><a class="social-link" href="https://www.linkedin.com" target="_blank" rel="noreferrer noopener">LinkedIn</a></li>
+                  <li><a class="social-link" href="https://x.com" target="_blank" rel="noreferrer noopener">X / Twitter</a></li>
+                  <li><a class="social-link" href="https://substack.com" target="_blank" rel="noreferrer noopener">Substack</a></li>
+                </ul>
+              </nav>
+            </div>
+
+            <div class="footer-copy">
+              © 2026 Marcus Vane. All rights reserved.
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module">
+      import Lenis from 'lenis';
+
+      const lenis = new Lenis({ smoothWheel: true });
+      window.lenis = lenis;
+
+      function raf(t) {
+        lenis.raf(t);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      const preloader = document.getElementById('preloader');
+      const preloaderValue = document.getElementById('preloaderValue');
+
+      function startPreloader() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          if (preloader) preloader.remove();
+          return;
+        }
+
+        lenis.stop();
+        window.scrollTo(0, 0);
+        const start = performance.now();
+        const duration = 2000;
+
+        function animateCount(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const value = Math.round(progress * 100);
+          if (preloaderValue) preloaderValue.textContent = value;
+          if (progress < 1) {
+            requestAnimationFrame(animateCount);
+          } else {
+            if (preloader) preloader.classList.add('is-fading');
+            setTimeout(() => {
+              if (preloader) preloader.classList.add('is-wiping');
+              setTimeout(() => {
+                if (preloader) preloader.remove();
+                lenis.start();
+              }, 650);
+            }, 200);
+          }
+        }
+
+        requestAnimationFrame(animateCount);
+      }
+
+      function applyAdaptiveGrid() {
+        const w = window.innerWidth;
+        const FONT_BASE = 16;
+        const BASE_W = 1920;
+        const COEF = 0.6666;
+        const reduction = ((BASE_W - w) / BASE_W) * 100 * COEF;
+        const size = FONT_BASE - (FONT_BASE * reduction) / 100;
+        if (size > FONT_BASE) {
+          document.documentElement.style.fontSize = size + 'px';
+        } else {
+          document.documentElement.style.removeProperty('font-size');
+        }
+      }
+
+      applyAdaptiveGrid();
+      window.addEventListener('resize', applyAdaptiveGrid);
+
+      function initRevealAnimations() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0 }
+        );
+
+        document.querySelectorAll('.reveal-line, .reveal-block, .reveal-item').forEach((node) => {
+          observer.observe(node);
+        });
+      }
+
+      function setupHeroReveals() {
+        const heroLetters = document.querySelectorAll('.hero-name .letter');
+        heroLetters.forEach((letter) => {
+          const base = Number(letter.style.getPropertyValue('--base-delay').trim() || 2500);
+          const index = Number(letter.style.getPropertyValue('--line-index').trim() || 0);
+          letter.style.transitionDelay = `${base + index * 52}ms`;
+        });
+
+        const heroLines = document.querySelectorAll('.hero-roles .line');
+        heroLines.forEach((line, index) => {
+          line.style.transitionDelay = `${2700 + index * 80}ms`;
+        });
+
+        const heroDescription = document.querySelector('.hero-description');
+        if (heroDescription) {
+          heroDescription.style.transitionDelay = '2900ms';
+        }
+
+        const scrollCue = document.querySelector('.scroll-cue');
+        if (scrollCue) {
+          scrollCue.style.transitionDelay = '3400ms';
+        }
+
+        setTimeout(() => {
+          heroLetters.forEach((letter) => {
+            letter.style.opacity = '1';
+            letter.style.transform = 'translateY(0)';
+          });
+        }, 2500);
+
+        setTimeout(() => {
+          document.querySelectorAll('.hero-roles .line').forEach((line) => {
+            line.style.opacity = '1';
+            line.style.transform = 'translateY(0)';
+          });
+          if (heroDescription) {
+            heroDescription.style.opacity = '1';
+            heroDescription.style.transform = 'translateY(0)';
+          }
+          if (scrollCue) {
+            scrollCue.style.opacity = '1';
+            scrollCue.style.transform = 'translateY(0)';
+          }
+        }, 2700);
+      }
+
+      function setupNav() {
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = mobileMenu ? mobileMenu.querySelectorAll('a') : [];
+
+        function closeMenu() {
+          if (menuToggle) {
+            menuToggle.classList.remove('is-open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          }
+          if (mobileMenu) {
+            mobileMenu.classList.remove('is-open');
+          }
+        }
+
+        function openMenu() {
+          if (menuToggle) {
+            menuToggle.classList.add('is-open');
+            menuToggle.setAttribute('aria-expanded', 'true');
+          }
+          if (mobileMenu) {
+            mobileMenu.classList.add('is-open');
+          }
+        }
+
+        if (menuToggle) {
+          menuToggle.addEventListener('click', () => {
+            const isOpen = menuToggle.classList.contains('is-open');
+            if (isOpen) closeMenu(); else openMenu();
+          });
+        }
+
+        mobileLinks.forEach((link) => {
+          link.addEventListener('click', () => closeMenu());
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', (event) => {
+            const targetId = anchor.getAttribute('href');
+            if (!targetId || targetId === '#') return;
+            const section = document.querySelector(targetId);
+            if (section) {
+              event.preventDefault();
+              lenis.scrollTo(section, { offset: 0 });
+              closeMenu();
+            }
+          });
+        });
+      }
+
+      function animateLiquidFigures() {
+        const figures = document.querySelectorAll('.liquid-figure');
+        figures.forEach((figure) => {
+          const filterId = figure.classList.contains('bare') ? 'liquid-hero-filter' : `liquid-${Math.random().toString(36).slice(2, 9)}`;
+          const svg = figure.querySelector('svg');
+          if (svg) {
+            const filter = svg.querySelector('filter');
+            if (filter) filter.setAttribute('id', filterId);
+            const image = figure.querySelector('img, video');
+            if (image) image.style.filter = `url(#${filterId})`;
+          }
+
+          const turb = figure.querySelector('feTurbulence');
+          const map = figure.querySelector('feDisplacementMap');
+          if (!turb || !map) return;
+
+          const setState = (active) => {
+            const scale = figure.classList.contains('bare') ? (active ? 30 : 1) : (active ? 28 : 1);
+            const baseFreq = active ? 0.022 : 0.009;
+            turb.setAttribute('baseFrequency', baseFreq);
+            map.setAttribute('scale', scale);
+          };
+
+          figure.addEventListener('pointerenter', () => setState(true));
+          figure.addEventListener('pointerleave', () => setState(false));
+          figure.addEventListener('pointercancel', () => setState(false));
+        });
+      }
+
+      function setupVoiceSelector() {
+        const buttons = document.querySelectorAll('.voice-item');
+        const quoteEl = document.querySelector('.quote-text');
+        const footerEl = document.querySelector('.quote-footer');
+        const portrait = document.getElementById('voicePortrait');
+
+        const renderQuote = (text) => {
+          if (!quoteEl) return;
+          quoteEl.innerHTML = '';
+          const words = text.split(/\s+/);
+          words.forEach((word, idx) => {
+            const span = document.createElement('span');
+            span.className = 'word';
+            span.style.setProperty('--w', idx);
+            span.textContent = word;
+            quoteEl.appendChild(span);
+            quoteEl.appendChild(document.createTextNode(' '));
+          });
+
+          requestAnimationFrame(() => {
+            quoteEl.querySelectorAll('.word').forEach((word) => {
+              word.style.opacity = '1';
+              word.style.transform = 'translateY(0)';
+            });
+          });
+        };
+
+        const updateSelection = (button) => {
+          buttons.forEach((item) => item.classList.toggle('is-active', item === button));
+          const quote = button.dataset.quote || '';
+          const name = button.dataset.name || '';
+          const role = button.dataset.role || '';
+          if (portrait) portrait.src = button.dataset.image || portrait.src;
+          if (quoteEl) renderQuote(quote);
+          if (footerEl) footerEl.textContent = `${name} — ${role}`;
+        };
+
+        buttons.forEach((button) => {
+          button.addEventListener('click', () => updateSelection(button));
+        });
+
+        if (buttons.length) updateSelection(buttons[0]);
+      }
+
+      startPreloader();
+      initRevealAnimations();
+      setupHeroReveals();
+      setupNav();
+      animateLiquidFigures();
+      setupVoiceSelector();
+    </script>
+  </body>
+</html>
